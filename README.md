@@ -1,56 +1,31 @@
-# Parallel-programming
+# Лабораторная работа №3. Матричное умножение (MPI)
 
-Лабораторные работы по параллельному программированию.
+MPI-реализация умножения матриц C = A·B (row-block decomposition).
 
-Подробности и результаты конкретной лабораторной работы приведены в её собственном отчёте:
+## Сборка
+make
 
-- [Лабораторная работа 1](lab1/REPORT.md) — последовательная версия. [Инструкция](lab1/README.md)
-- [Лабораторная работа 2](lab2/REPORT.md) — параллельная версия на OpenMP. [Инструкция](lab2/README.md)
+## Быстрый старт
+python3 generate_data.py 800 input_800.txt
+mpirun --oversubscribe -np 4 ./mpi_matmul input_800.txt output_800_4.txt
+python3 verify.py input_800.txt output_800_4.txt
 
-## Задание л/р
-
-**1.** Написать программу на языке C/C++ для вычисления скалярного произведения двух векторов. Исходные данные: файл(ы), содержащие значения исходных векторов. Выходные данные: файл со значением скалярного произведения, время выполнения, объём задачи и др. Обязательна автоматизированная верификация результатов вычислений с помощью сторонних библиотек или стороннего ПО (например, на Matlab/Python).
-
-**2.** Модифицировать программу из л/р №1 для параллельной работы по технологии OpenMP. Провести серию экспериментов с разным количеством потоков (1, 2, 4, 6, 8), разными размерами векторов (1M, 2M, 4M, 8M, 16M, 32M), с разным количеством вычислительных ядер.
-
-## Структура
-
-```
-ParallelProg/
-├── lab1/          # последовательная версия
-│   ├── dot_product.cpp
-│   ├── generate_data.py
-│   ├── verify.py
-│   ├── benchmark.py
-│   ├── plot.py
-│   ├── Makefile
-│   ├── README.md
-│   └── REPORT.md
-├── lab2/          # параллельная версия (OpenMP)
-│   ├── dot_product_omp.cpp
-│   ├── generate_data.py
-│   ├── verify.py
-│   ├── benchmark_omp.py
-│   ├── plot_omp.py
-│   ├── Makefile
-│   ├── README.md
-│   └── REPORT.md
-└── README.md
-```
+## Полный эксперимент
+bash run_benchmark.sh
+python3 plot.py
 
 ## Требования
+- MPI (OpenMPI / MPICH), `mpicxx`
+- Python 3.10+, `numpy`, `matplotlib`
 
-- Компилятор C++ (GCC / Clang), поддержка C++17
-- `make`
-- OpenMP
-- Python 3.10+ с пакетами `numpy`, `matplotlib`
-
-## Быстрый старт (на примере лабораторной работы 1)
-
-```bash
-cd lab1
-make
-python3 generate_data.py 1000000 input.txt
-./dot_product input.txt output.txt
-python3 verify.py input.txt output.txt
-```
+## Структура
+lab3/
+├── mpi_matmul.cpp
+├── generate_data.py
+├── verify.py
+├── run_benchmark.sh
+├── plot.py
+├── Makefile
+├── result_table.txt
+├── README.md
+└── REPORT.md
